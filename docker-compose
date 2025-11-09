@@ -1,1 +1,13 @@
-#hello
+version: '3.8'
+services:
+  postgres:
+    image: postgres:latest
+    environment:
+      POSTGRES_PASSWORD: mysecretpassword
+    ports:
+      - "5432:5432"
+    networks:
+      - my-pg-network
+networks:
+  my-pg-network:
+    driver: bridge
